@@ -1,18 +1,32 @@
 <div align="center">
-  <img src="public/brand/ara-ultra.webp" alt="Ara OS 12 ULTRA" width="600" />
+  <img src="public/brand/ara-ultra.png" alt="Ara OS 12 ULTRA" width="600" />
 
   <h1>Uma equipe de inteligências.<br/>Um universo de possibilidades.</h1>
 
   <p>Converse, conecte especialistas, construa ideias e dê forma à sua imaginação.<br/>Um workspace pessoal de IA, redesenhado para ir além.</p>
 
-  <p><strong>12.9.0 · ULTRA EDITION</strong> &nbsp; / &nbsp; 14 agentes &nbsp; / &nbsp; Next.js + React + TypeScript</p>
+  <p><strong>12.2.0 · ULTRA EDITION</strong> &nbsp; / &nbsp; 20 agentes &nbsp; / &nbsp; Next.js + React + TypeScript</p>
 
   <p><a href="#o-workspace">Conheça o workspace</a> · <a href="#começar">Começar</a> · <a href="#conectar-inteligência">Conectar inteligência</a> · <a href="ARCHITECTURE.md">Arquitetura</a></p>
 </div>
 
 ![Visão geral real do Ara OS 12 ULTRA](docs/media/overview.png)
 
-> **Uma nova edição, de verdade.** A ULTRA troca a sobreposição de painéis da versão 12+ por um workspace organizado. Os agentes agora colaboram em chamadas independentes, com entregas visíveis, revisão, síntese e cancelamento. Os nomes Archon, Cortex, Vinta e os demais continuam; a forma de trabalhar evoluiu.
+## Novo na 12.2.0
+
+**Preto puro. Cores suas. Uma equipe maior.** A edição 12.2.0 traz o modo ALL BLACK, um editor de aparência completo e seis novos especialistas ARA. A logo e o favicon são arquivos PNG reais; a logo fornecida foi preservada, incluindo o fundo preto.
+
+![ALL BLACK: superfícies em preto puro](docs/media/all-black.png)
+
+### Sua interface, detalhe por detalhe
+
+Em **Aparência**, ajuste 34 cores: fundos, menu, barra superior, painéis, cartões, textos, bordas, botões, foco, campos, mensagens, código, estados e orbe. Os 20 agentes também têm cores individuais; agentes personalizados aparecem no mesmo editor.
+
+Escolha **Ultra Violet, ALL BLACK, Paper, Ocean, Forest ou Ember**, use o seletor visual ou informe um HEX. Cada modo mantém seus próprios ajustes. A prévia muda imediatamente, com indicadores de contraste, restauração por cor ou por modo e paletas exportáveis em JSON. O backup completo preserva as três paletas.
+
+![Editor de cores com a paleta Ocean](docs/media/custom-colors.png)
+
+As paletas personalizam a interface; a logo, as imagens da galeria e as miniaturas de estilos preservam suas cores originais. Trocar de modo mantém os ajustes; aplicar uma paleta pronta substitui as cores do modo correspondente. Backups ULTRA anteriores continuam compatíveis e recebem a aparência padrão.
 
 ## O workspace
 
@@ -29,7 +43,8 @@ _O tour reúne telas reais da aplicação. A conversa mostrada usa o modo demons
 
 ### Uma interface que acompanha seu ritmo
 
-- Tema escuro ou claro, layout responsivo e fonte servida localmente.
+- Modos **Escuro, Claro e ALL BLACK**, layout responsivo e fonte servida localmente.
+- **34 cores independentes**, cores por agente, seis paletas prontas e importação/exportação JSON.
 - Paleta de comandos com **Ctrl/Cmd + K**.
 - **Enter** envia; **Shift + Enter** cria uma nova linha.
 - Anexos de texto, Markdown com tabelas e blocos de código, copiar e exportar conversa.
@@ -44,22 +59,32 @@ _O tour reúne telas reais da aplicação. A conversa mostrada usa o modo demons
 
 ![Ecossistema de agentes](docs/media/ecosystem.png)
 
-| Agente       | Especialidade   | Papel na equipe                                |
-| ------------ | --------------- | ---------------------------------------------- |
-| **Archon**   | Orquestração    | Plano, escopo e critérios de aceitação         |
-| **Cortex**   | Síntese         | Resposta final e conexão entre entregas        |
-| **Kernelis** | Engenharia      | Arquitetura, APIs, código e testes propostos   |
-| **Lumeta**   | Interface e UX  | Fluxos, acessibilidade e componentes           |
-| **Vinta**    | Direção de arte | Conceitos visuais e prompts                    |
-| **Morvat**   | Criatividade    | Ideias, narrativas e alternativas              |
-| **Noetra**   | Análise         | Hipóteses, decisões e justificativas resumidas |
-| **Atlas**    | Conhecimento    | Organização do contexto e lacunas              |
-| **Mnemos**   | Memória         | Relação entre notas e objetivo                 |
-| **Veritas**  | Qualidade       | Revisão de consistência e critérios            |
-| **Janus**    | Contrapontos    | Trade-offs e casos de borda                    |
-| **Sentinel** | Segurança       | Revisão defensiva e privacidade                |
-| **Scribe**   | Escrita         | Conteúdo e documentação                        |
-| **Flux**     | Processos       | Dependências, fluxos e procedimentos           |
+| Agente       | Especialidade               | Papel na equipe                                  |
+| ------------ | --------------------------- | ------------------------------------------------ |
+| **Archon**   | Orquestração                | Plano, escopo e critérios de aceitação           |
+| **Cortex**   | Síntese                     | Resposta final e conexão entre entregas          |
+| **Kernelis** | Engenharia                  | Arquitetura, APIs, código e testes propostos     |
+| **Lumeta**   | Interface e UX              | Fluxos, acessibilidade e componentes             |
+| **Vinta**    | Direção de arte             | Conceitos visuais e prompts                      |
+| **Morvat**   | Criatividade                | Ideias, narrativas e alternativas                |
+| **Noetra**   | Análise                     | Hipóteses, decisões e justificativas resumidas   |
+| **Atlas**    | Conhecimento                | Organização do contexto e lacunas                |
+| **Mnemos**   | Memória                     | Relação entre notas e objetivo                   |
+| **Veritas**  | Qualidade                   | Revisão de consistência e critérios              |
+| **Janus**    | Contrapontos                | Trade-offs e casos de borda                      |
+| **Sentinel** | Segurança                   | Revisão defensiva e privacidade                  |
+| **Scribe**   | Escrita                     | Conteúdo e documentação                          |
+| **Flux**     | Processos                   | Dependências, fluxos e procedimentos             |
+| **ARA225**   | Nexo · planejamento         | Prioridades, prazos e próximos passos            |
+| **ARA34**    | Assistente pessoal          | Organização de código, hábitos, F1 e futebol     |
+| **ARA1001**  | Constellation · comunicação | Rascunhos e fluxos para múltiplos canais         |
+| **ARA426**   | Pulse · observabilidade     | Análise de métricas e disponibilidade fornecidas |
+| **ARA427**   | Organização e foco          | Tarefas, blocos de foco e pausas                 |
+| **ARA424**   | Consenso e fatos            | Evidências, contradições, incertezas e consenso  |
+
+![Os seis especialistas ARA](docs/media/ara-agents.png)
+
+ARA424 diferencia consenso de comprovação factual e sinaliza quando faltam fontes. ARA34 pede dados atualizados para resultados e calendários esportivos. ARA1001 prepara rascunhos; ARA426 analisa medições recebidas; ARA427 propõe sessões de foco. Esses papéis não ativam envio de mensagens, sondagem de serviços ou cronômetros externos. Os aplicativos independentes homônimos não são embutidos no pacote.
 
 Use uma equipe pronta — **produto**, **campanha criativa**, **análise** ou **revisão** —, escolha até três especialistas ou use seleção automática por palavras-chave. Crie até 20 agentes próprios e atribua provedor/modelo por agente.
 
@@ -174,7 +199,7 @@ npm run format        # Formatação do código
 - Fluxos de conversa, agente personalizado, notas, PNG, persistência, mobile e comandos no navegador.
 - Workflow de integração contínua incluído em `.github/workflows/ci.yml`.
 
-As integrações faturáveis foram verificadas com respostas simuladas, **não com credenciais reais**. Confira [VALIDATION.md](docs/VALIDATION.md) para o escopo da entrega. Depois do build, `npm run screenshots` reproduz as capturas com Playwright sem chamar modelos externos.
+As integrações faturáveis foram verificadas com respostas simuladas, **não com credenciais reais**. Confira [VALIDATION.md](docs/VALIDATION.md) para o escopo da entrega. Depois do build, `npm run screenshots` reproduz as capturas com Playwright sem chamar modelos externos. Com Pillow instalado, `python scripts/tour.py` monta o GIF a partir dessas telas.
 
 ## Por dentro
 
@@ -187,7 +212,7 @@ As integrações faturáveis foram verificadas com respostas simuladas, **não c
 | [Changelog](CHANGELOG.md)                | Novidades e mudanças incompatíveis          |
 | [Validação](docs/VALIDATION.md)          | Testes realizados e limitações              |
 
-Este projeto é um **workspace pessoal**, não um serviço multiusuário e não um sistema operacional de kernel. Para acesso pela internet, use HTTPS, configure `ARA_PUBLIC_ORIGIN` e mantenha controle de acesso. Os limites em memória são por processo, não distribuídos.
+Este projeto é um **workspace pessoal**, não um serviço multiusuário e não um sistema operacional de kernel. Os limites em memória são por processo, não distribuídos.
 
 ### Créditos e referências
 

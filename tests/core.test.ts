@@ -243,3 +243,35 @@ test('server guard rejects cross-origin requests and validates access token', ()
     else process.env.ARA_ACCESS_TOKEN = original;
   }
 });
+
+test('all six ARA specialists participate in orchestration with their actual roles', async () => {
+  const ids = ['ara225', 'ara34', 'ara1001', 'ara426', 'ara427', 'ara424'];
+  assert.equal(AGENTS.length, 20);
+  assert.equal(new Set(AGENTS.map((a) => a.id)).size, 20);
+  for (const id of ids) {
+    const a = AGENTS.find((a) => a.id === id)!;
+    assert.ok(a);
+    assert.ok(selectAgents(id, []).some((a) => a.id === id));
+    const calls: string[] = [];
+    await executeRun(
+      runSchema.parse({
+        prompt: 'Examine o contexto fornecido',
+        provider: 'openai',
+        selected: [id],
+      }),
+      () => {},
+      new AbortController().signal,
+      async (c, m) => {
+        calls.push(c.agentId!);
+        if (c.agentId === id) assert.ok(m.some((m) => m.content.includes(a.instruction)));
+        return 'Contribuição de teste';
+      },
+    );
+    assert.deepEqual(calls, ['archon', id, 'veritas', 'cortex']);
+  }
+  assert.match(AGENTS.find((a) => a.id === 'ara34')!.instruction, /F1 e futebol/);
+  assert.match(
+    AGENTS.find((a) => a.id === 'ara424')!.instruction,
+    /Consenso entre agentes não comprova/,
+  );
+});

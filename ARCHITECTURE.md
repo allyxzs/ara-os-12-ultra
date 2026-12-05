@@ -48,3 +48,11 @@ localStorage contém até 50 conversas de 200 mensagens, 100 notas, 30 execuçõ
 Limites de 20 pedidos/minuto e três operações simultâneas são globais por processo. Reinícios zeram esses contadores; múltiplas réplicas exigem limitador compartilhado. O token é de acesso ao workspace pessoal, não uma solução multiusuário. HTTPS e controle de acesso externo são necessários para acesso pela internet. URLs de provedores são definidas somente pelo administrador no ambiente; o cliente não escolhe destinos HTTP. Redirecionamentos são recusados.
 
 O modo demonstração não acessa nenhum provedor, mesmo com atribuições salvas. Não há métricas inventadas de confiança, uso de tokens ou GPU. A revisão de um LLM não equivale a prova formal, verificação factual externa ou execução de testes.
+
+## Aparência na edição 12.2.0
+
+`src/lib/appearance.ts` define 34 tokens semânticos, os modos dark/light/black, seis paletas e os schemas de importação. `Appearance.tsx` edita somente preferências locais. `Workspace` aplica as variáveis CSS na raiz e salva o estado com o mesmo debounce do workspace. Cores individuais usam `--agent-{id}`.
+
+O schema de workspace permanece na versão 1 para preservar os backups ULTRA existentes: o novo campo `appearance` tem padrões explícitos. Paletas isoladas são JSON com `kind: ara-ultra-palette`, `version: 1`, `theme`, `colors` e `agentColors`; aceitam apenas HEX de seis dígitos e chaves conhecidas. Não há CSS arbitrário ou URLs na importação.
+
+Os seis agentes ARA são entradas do catálogo canônico, com instruções próprias e os mesmos adaptadores dos demais agentes. ARA424 avalia evidências do contexto recebido; ele não recebe automaticamente resultados de especialistas que estão rodando em paralelo. Veritas continua responsável pela revisão após essas entregas. A consulta a fontes externas depende de um serviço remoto próprio.

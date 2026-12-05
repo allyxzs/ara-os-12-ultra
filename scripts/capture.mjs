@@ -23,7 +23,10 @@ try {
   if (!ready) throw new Error('Preview server unavailable');
   browser = await chromium.launch(
     process.env.PLAYWRIGHT_EXECUTABLE_PATH
-      ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH, args: ['--no-sandbox'] }
+      ? {
+          executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH,
+          args: ['--no-sandbox', '--disable-gpu'],
+        }
       : {},
   );
   const page = await browser.newPage({
@@ -37,12 +40,17 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
   const capture = async (name) => {
+    await page.locator('.brand img').evaluate((img) => img.decode());
     await page.waitForTimeout(350);
     await page.screenshot({ path: `docs/media/${name}.png` });
   };
   await capture('overview');
   await page.getByRole('button', { name: /Ecossistema/ }).click();
   await capture('ecosystem');
+  await page.getByRole('button', { name: 'ARA', exact: true }).click();
+  await page.setViewportSize({ width: 1440, height: 1400 });
+  await capture('ara-agents');
+  await page.setViewportSize({ width: 1440, height: 1120 });
   await page.getByRole('button', { name: /Image Studio/ }).click();
   await capture('studio');
   await page.getByRole('button', { name: 'Memória', exact: true }).click();
@@ -80,10 +88,18 @@ try {
   await page.getByLabel('Alternar tema').click();
   await capture('light');
   await page.getByLabel('Alternar tema').click();
+  await capture('all-black');
+  await page.getByRole('button', { name: 'Aparência', exact: true }).click();
+  await capture('appearance');
+  await page.getByRole('button', { name: 'Ocean', exact: true }).click();
+  await page.locator('.toast button').click();
+  await capture('custom-colors');
+  await page.getByRole('button', { name: 'Ultra Violet', exact: true }).click();
+  await page.getByRole('button', { name: 'Visão geral', exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await capture('mobile');
   if (errors.length) throw new Error(errors.join('\n'));
-  console.log('Saved 9 real UI captures in docs/media.');
+  console.log('Saved 13 real UI captures in docs/media.');
 } finally {
   await browser?.close();
   server.kill('SIGTERM');

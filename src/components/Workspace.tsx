@@ -34,6 +34,7 @@ import {
   Cable,
   History,
   Paperclip,
+  Palette,
 } from 'lucide-react';
 import { AGENTS, PROVIDER_NAMES, WORKFLOWS, type Agent, type Provider } from '@/lib/catalog';
 import { consumeSSE } from '@/lib/stream';
@@ -47,11 +48,13 @@ import {
 } from '@/lib/storage';
 import type { Run, RunEvent, Session } from '@/lib/schema';
 import { AgentIcon, Markdown, Modal, RunTimeline, StatusIcon, statusLabel } from './UI';
+import Appearance from './Appearance';
+import { applyAppearance, nextTheme } from '@/lib/appearance';
 import Team from './Team';
 import Studio from './Studio';
 import Memory from './Memory';
 import Connections from './Connections';
-type View = 'home' | 'chat' | 'team' | 'studio' | 'memory' | 'runs' | 'connections';
+type View = 'home' | 'chat' | 'team' | 'studio' | 'memory' | 'runs' | 'connections' | 'appearance';
 const nav: [View, string, typeof LayoutDashboard][] = [
   ['home', 'Visão geral', LayoutDashboard],
   ['chat', 'Conversas', MessageSquare],
@@ -59,8 +62,10 @@ const nav: [View, string, typeof LayoutDashboard][] = [
   ['studio', 'Image Studio', ImageIcon],
   ['memory', 'Memória', BookOpen],
   ['runs', 'Execuções', History],
+  ['appearance', 'Aparência', Palette],
 ];
 const titles: Record<View, string> = {
+  appearance: 'Aparência & cores',
   home: 'Visão geral',
   chat: 'Conversas',
   team: 'Ecossistema de agentes',
@@ -114,7 +119,7 @@ export default function Workspace() {
   const persistenceFailed = useRef(false),
     initialLoad = useRef(true);
   useEffect(() => {
-    document.documentElement.dataset.theme = w.theme;
+    applyAppearance(document.documentElement, w.theme, w.appearance);
     if (ready) {
       if (initialLoad.current) {
         initialLoad.current = false;
@@ -456,7 +461,7 @@ export default function Workspace() {
           }}
           className="brand"
         >
-          <img src="/brand/ara-ultra.webp" alt="Ara OS 12 ULTRA" />
+          <img src="/brand/ara-ultra.png" alt="Ara OS 12 ULTRA" />
         </a>
         <button className="new-chat" onClick={newSession} disabled={busy}>
           <Plus size={17} />
@@ -519,14 +524,12 @@ export default function Workspace() {
             <span className="avatar">A</span>
             <div>
               <strong>Meu workspace</strong>
-              <small>Ambiente pessoal · 12.9.0</small>
+              <small>Ambiente pessoal · 12.2.0</small>
             </div>
             <button
               className="icon-button"
               aria-label="Alternar tema"
-              onClick={() =>
-                update((w) => ({ ...w, theme: w.theme === 'dark' ? 'light' : 'dark' }))
-              }
+              onClick={() => update((w) => ({ ...w, theme: nextTheme(w.theme) }))}
             >
               {w.theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -931,6 +934,7 @@ export default function Workspace() {
           )}
           {view === 'studio' && <Studio token={token} notify={notify} />}
           {view === 'memory' && <Memory w={w} update={update} notify={notify} />}
+          {view === 'appearance' && <Appearance w={w} update={update} notify={notify} />}
           {view === 'connections' && (
             <Connections
               w={w}

@@ -170,6 +170,7 @@ export default function Team({
         <div className="tabs">
           {[
             'Todos',
+            'ARA',
             'Coordenação',
             'Construção',
             'Criação',
@@ -203,7 +204,7 @@ export default function Team({
             <article
               className={`agent-card ${selected.includes(a.id) ? 'selected' : ''}`}
               key={a.id}
-              style={{ '--agent-color': a.color } as React.CSSProperties}
+              style={{ '--agent-color': `var(--agent-${a.id}, ${a.color})` } as React.CSSProperties}
             >
               <div className="section-head">
                 <AgentIcon agent={a} size={44} />

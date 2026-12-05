@@ -1,5 +1,16 @@
 # Changelog
 
+## 12.2.0 — ALL BLACK & personalização
+
+- Numeração desta edição definida como 12.2.0; o registro da entrega ULTRA anterior é mantido abaixo.
+- Modo ALL BLACK com superfícies principais em preto puro.
+- Editor de 34 cores, cores individuais por agente e seis paletas prontas.
+- Ajustes independentes por modo, prévia instantânea, contraste, restauração e importação/exportação de paletas validadas.
+- Backups ULTRA anteriores recebem os padrões de aparência sem perder conversas ou configurações.
+- Logo original convertida para PNG sem alterar os pixels; favicon também em PNG.
+- ARA225, ARA34, ARA1001, ARA426, ARA427 e ARA424: total de 20 especialistas integrados à seleção e orquestração.
+- README com capturas reais e tour GIF atualizados.
+
 ## 12.9.0 — Ara OS 12 ULTRA
 
 ### Experiência

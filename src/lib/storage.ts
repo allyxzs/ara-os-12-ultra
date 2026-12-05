@@ -1,5 +1,12 @@
 import { z } from 'zod';
 import {
+  appearanceSchema,
+  defaultAppearance,
+  THEMES,
+  type Appearance,
+  type ThemeMode,
+} from './appearance';
+import {
   assignmentSchema,
   customAgentSchema,
   memorySchema,
@@ -19,7 +26,8 @@ export type Workspace = {
   assignments: Record<string, { provider: Provider; model: string }>;
   provider: Provider;
   model: string;
-  theme: 'dark' | 'light';
+  theme: ThemeMode;
+  appearance: Appearance;
   useMemory: boolean;
 };
 export const emptyWorkspace: Workspace = {
@@ -33,6 +41,7 @@ export const emptyWorkspace: Workspace = {
   provider: 'demo',
   model: '',
   theme: 'dark',
+  appearance: defaultAppearance(),
   useMemory: true,
 };
 const message = z.object({
@@ -85,7 +94,8 @@ const schema = z.object({
   assignments: z.record(z.string(), assignmentSchema),
   provider: assignmentSchema.shape.provider,
   model: z.string().max(160),
-  theme: z.enum(['dark', 'light']),
+  theme: z.enum(THEMES),
+  appearance: appearanceSchema,
   useMemory: z.boolean(),
 });
 export function parseWorkspace(data: unknown): Workspace {

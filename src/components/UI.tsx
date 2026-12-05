@@ -9,9 +9,16 @@ export function AgentIcon({ agent, size = 38 }: { agent: Agent; size?: number })
   return (
     <span
       className="agent-icon"
-      style={{ '--agent-color': agent.color, width: size, height: size } as React.CSSProperties}
+      style={
+        {
+          '--agent-color': `var(--agent-${agent.id}, ${agent.color})`,
+          fontSize: /^ara\d+$/.test(agent.id) ? Math.max(9, size / 3.4) : undefined,
+          width: size,
+          height: size,
+        } as React.CSSProperties
+      }
     >
-      {agent.name.slice(0, 2)}
+      {/^ara\d+$/.test(agent.id) ? agent.id.slice(3) : agent.name.slice(0, 2)}
     </span>
   );
 }

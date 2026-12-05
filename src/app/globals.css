@@ -3255,3 +3255,429 @@ summary {
     display: block;
   }
 }
+
+/* 12.2.0: semantic colors shared by the application and live preview. */
+:root {
+  --header: var(--bg);
+  --card: var(--surface);
+  --button-bg: var(--accent);
+  --button-text: #21172c;
+  --secondary-bg: var(--surface);
+  --secondary-text: var(--text);
+  --focus: var(--accent);
+  --composer-bg: var(--surface);
+  --input-bg: var(--bg);
+  --input-text: var(--text);
+  --user-bg: var(--bg);
+  --user-text: var(--text);
+  --assistant-bg: var(--bg);
+  --assistant-text: var(--text);
+  --code-bg: var(--bg);
+  --code-text: var(--text);
+  --orb-light: #e2cfff;
+  --orb-dark: #34244c;
+  --nav-active: var(--accent-bg);
+  --nav-text: var(--accent);
+}
+:root[data-theme='black'] {
+  color-scheme: dark;
+}
+.topbar {
+  background: var(--header);
+}
+.agent-card,
+.workflow-card {
+  background: var(--card);
+}
+.primary,
+.send-button {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+.secondary {
+  background: var(--secondary-bg);
+  color: var(--secondary-text);
+}
+button:focus-visible,
+a:focus-visible {
+  outline-color: var(--focus);
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--focus) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 20%, transparent);
+}
+.composer {
+  background: var(--composer-bg);
+}
+.field input,
+.field textarea,
+.field select,
+.search-box input,
+.hex-input {
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+.composer textarea {
+  color: var(--input-text);
+}
+.message.user,
+.preview-user {
+  background: var(--user-bg);
+  color: var(--user-text);
+}
+.message.assistant,
+.preview-assistant {
+  background: var(--assistant-bg);
+  color: var(--assistant-text);
+}
+.markdown pre,
+.markdown code,
+.preview-assistant code {
+  background: var(--code-bg);
+  color: var(--code-text);
+}
+.sidebar nav button.active {
+  background: var(--nav-active);
+  color: var(--nav-text);
+}
+.orb {
+  background: radial-gradient(
+    circle at 68% 20%,
+    var(--orb-light),
+    color-mix(in srgb, var(--orb-light) 50%, var(--orb-dark)) 10%,
+    var(--orb-dark) 30%,
+    var(--bg) 55%,
+    var(--orb-dark) 78%,
+    var(--orb-light) 94%,
+    var(--orb-dark)
+  );
+  border-color: color-mix(in srgb, var(--orb-light) 30%, transparent);
+  box-shadow:
+    inset -8px -5px 25px color-mix(in srgb, var(--orb-light) 23%, transparent),
+    0 0 60px color-mix(in srgb, var(--orb-light) 12%, transparent);
+}
+.orb:before,
+.orb:after {
+  border-color: color-mix(in srgb, var(--orb-light) 30%, transparent);
+}
+[data-theme='black'] .team-flow {
+  background: var(--surface);
+}
+.appearance-page {
+  max-width: 1220px;
+  margin: auto;
+}
+.theme-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.theme-modes > button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: left;
+  position: relative;
+  background: var(--surface);
+}
+.theme-modes > button.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.theme-modes strong,
+.theme-modes small {
+  display: block;
+}
+.theme-modes small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.theme-modes > button > svg {
+  position: absolute;
+  right: 14px;
+  bottom: 22px;
+  color: var(--accent);
+}
+.mode-sample {
+  display: flex;
+  gap: 7px;
+  height: 64px;
+  border: 1px solid #ffffff22;
+  border-radius: 7px;
+  padding: 10px;
+  margin-bottom: 14px;
+  background: #111116;
+}
+.mode-sample i {
+  display: block;
+  background: #30283f;
+  border-radius: 3px;
+  width: 22%;
+}
+.mode-sample i:nth-child(2) {
+  width: 48%;
+}
+.mode-light {
+  background: #f6f5f8;
+  border-color: #ddd9e6;
+}
+.mode-light i {
+  background: #e4ddf2;
+}
+.mode-black {
+  background: #000;
+}
+.mode-black i {
+  background: #171717;
+  border: 1px solid #333;
+}
+.presets-panel {
+  margin-bottom: 20px;
+  padding: 22px;
+}
+.presets-panel p,
+.color-editor .section-head p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 17px;
+}
+.preset-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11px;
+}
+.preset-list button:hover {
+  border-color: var(--accent);
+}
+.preset-list button > span {
+  width: 32px;
+  height: 27px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff22;
+}
+.preset-list i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.appearance-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.color-editor {
+  padding: 22px;
+  min-width: 0;
+}
+.color-editor > .search-box {
+  margin-top: 20px;
+  width: 100%;
+}
+.color-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18px 0 8px;
+  gap: 3px;
+}
+.color-tabs button {
+  font-size: 10px;
+  padding: 7px;
+}
+.color-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 11px;
+}
+.color-control > span {
+  flex: 1;
+  min-width: 95px;
+}
+.color-control > span small {
+  display: block;
+  font-size: 9px;
+  color: var(--accent);
+}
+.color-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.color-inputs input[type='color'] {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+.hex-input {
+  width: 79px;
+  padding: 6px;
+  font-family: monospace;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.color-error {
+  width: 100%;
+  color: var(--red);
+}
+.appearance-preview {
+  display: grid;
+  gap: 16px;
+}
+.appearance-preview > .panel {
+  padding: 22px;
+}
+.appearance-preview h2 {
+  margin-top: 15px;
+}
+.preview-conversation {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px;
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+.preview-user,
+.preview-assistant {
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 7px;
+  font-size: 11px;
+}
+.preview-user {
+  margin-left: 22px;
+}
+.preview-assistant {
+  margin-right: 12px;
+}
+.preview-assistant p {
+  margin: 6px 0;
+}
+.preview-assistant code {
+  font-size: 10px;
+  padding: 3px;
+}
+.preview-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.preview-buttons button {
+  font-size: 11px;
+}
+.contrast-panel > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  padding: 5px 0;
+}
+.contrast-panel .success {
+  color: var(--green);
+}
+.contrast-panel .error-text {
+  color: var(--red);
+}
+.palette-portability {
+  padding: 22px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.palette-portability .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 1100px) {
+  .appearance-layout {
+    grid-template-columns: 1fr;
+  }
+  .appearance-preview {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .theme-modes {
+    gap: 8px;
+  }
+  .theme-modes > button {
+    padding: 9px;
+  }
+  .theme-modes small {
+    font-size: 9px;
+  }
+  .theme-modes > button > svg {
+    top: 12px;
+    right: 12px;
+  }
+  .appearance-preview {
+    grid-template-columns: 1fr;
+  }
+  .color-editor,
+  .appearance-preview > .panel,
+  .presets-panel,
+  .palette-portability {
+    padding: 15px;
+  }
+  .appearance-page h1 {
+    font-size: 28px;
+  }
+  .mode-sample {
+    padding: 7px;
+    gap: 4px;
+  }
+  .color-tabs {
+    overflow: visible;
+  }
+}
+.orb > span {
+  color: var(--orb-light);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--orb-light) 40%, transparent);
+}
+.orb > span > span {
+  color: var(--orb-light);
+  opacity: 0.65;
+}
+.orbit {
+  border-color: color-mix(in srgb, var(--orb-light) 20%, transparent);
+}
+.orbit-b {
+  border-color: color-mix(in srgb, var(--orb-light) 10%, transparent);
+}
+.orbit-a:after {
+  background: var(--orb-light);
+  box-shadow: 0 0 12px var(--orb-light);
+}
+.settings-link.active {
+  background: var(--nav-active);
+  color: var(--nav-text);
+}

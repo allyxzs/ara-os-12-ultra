@@ -1,20 +1,24 @@
-# Registro de validação — ULTRA 12.9.0
+# Registro de validação — ULTRA 12.2.0
 
 ## Executado nesta entrega
 
 | Verificação                                | Resultado                                                       |
 | ------------------------------------------ | --------------------------------------------------------------- |
 | TypeScript estrito (`npm run typecheck`)   | Aprovado                                                        |
-| Testes de núcleo/adaptadores (`npm test`)  | 25 testes aprovados, incluindo subtestes                        |
+| Testes de núcleo/adaptadores (`npm test`)  | 30 testes aprovados, incluindo subtestes                        |
 | Build de produção (`npm run build`)        | Aprovado; rotas de página e APIs geradas                        |
-| Playwright / Chromium (`npm run test:e2e`) | 7 cenários aprovados                                            |
+| Playwright / Chromium (`npm run test:e2e`) | 9 cenários aprovados                                            |
 | Auditoria de dependências de produção      | 0 vulnerabilidades reportadas por `npm audit --omit=dev`        |
-| Capturas da aplicação em build de produção | 9 telas reais, sem chamadas faturáveis                          |
+| Capturas da aplicação em build de produção | 13 telas reais, sem chamadas faturáveis                         |
 | Interface mobile                           | 390 × 844, navegação, tema e verificação de overflow horizontal |
 
 Os testes de navegador cobrem conversa de equipe, etapas concluídas, exportação Markdown, recarga de estado, notas fixadas, criação de agente, atribuição de modelo, exportação de backup, criação/download/exclusão de PNG procedural, persistência IndexedDB, cancelamento e atalhos. Validação de API inclui origem não permitida e recusa de geração de imagem sem credencial.
 
 Os testes de núcleo exercitam o paralelismo, a ordem de dependências, o contexto recebido na síntese, falhas parciais/totais, propagação de aborto, proteção do modo demonstração, parsers SSE/NDJSON em fragmentos UTF-8, migração sem chaves e sem campos privados, restauração de execuções interrompidas, limite de corpo e autorização.
+
+Os cenários novos verificam ALL BLACK com fundos RGB (0, 0, 0), cores ao vivo, independência entre temas, recarga da personalização, cores por agente, os seis cartões ARA, importação inválida sem alterar estado, exportação da paleta e restauração sem apagar cores dos agentes. Os testes de núcleo cobrem migração de aparência, validação de HEX e a passagem das instruções dos seis novos agentes ao orquestrador.
+
+A logo PNG foi comparada pixel a pixel com a logo da distribuição ULTRA recuperada; o conteúdo visual foi preservado.
 
 ## Integrações simuladas
 

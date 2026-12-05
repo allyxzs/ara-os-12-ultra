@@ -147,13 +147,11 @@ test('legacy backup imports timestamps and restores only after confirmation', as
       providerConfig: { apiKey: 'EXAMPLE_NOT_REAL' },
     },
   };
-  await page
-    .getByLabel('Importar backup', { exact: true })
-    .setInputFiles({
-      name: 'legacy.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(backup)),
-    });
+  await page.getByLabel('Importar backup', { exact: true }).setInputFiles({
+    name: 'legacy.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
   await expect(page.getByRole('dialog')).toContainText('1 conversas');
   await page.getByRole('button', { name: 'Restaurar backup', exact: true }).click();
   await page.getByRole('button', { name: 'Conversas', exact: true }).click();
@@ -162,4 +160,79 @@ test('legacy backup imports timestamps and restores only after confirmation', as
   const raw = await page.evaluate(() => localStorage.getItem('ara-os-12-ultra-v1'));
   expect(raw).not.toContain('EXAMPLE_NOT_REAL');
   expect(JSON.parse(raw!).sessions[0].messages[0].createdAt).toBe('2026-01-01T12:01:00Z');
+});
+
+test('ALL BLACK, live colors, independent themes and persistent agent colors', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Aparência', exact: true }).click();
+  await page
+    .getByRole('group', { name: 'Modo da interface' })
+    .getByRole('button', { name: /ALL BLACK/ })
+    .click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(page.locator('.sidebar')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await page.getByLabel('HEX: Fundo da página', { exact: true }).fill('#102030');
+  await page.getByLabel('HEX: Fundo da página', { exact: true }).press('Enter');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 32, 48)');
+  await page
+    .getByRole('group', { name: 'Modo da interface' })
+    .getByRole('button', { name: /Claro/ })
+    .click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(246, 245, 248)');
+  await page
+    .getByRole('group', { name: 'Modo da interface' })
+    .getByRole('button', { name: /ALL BLACK/ })
+    .click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 32, 48)');
+  await page.getByRole('button', { name: 'Agentes', exact: true }).click();
+  await page.getByLabel('HEX: ARA225', { exact: true }).fill('#ff5522');
+  await page.getByLabel('HEX: ARA225', { exact: true }).press('Enter');
+  await page.waitForTimeout(600);
+  await page.reload();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 32, 48)');
+  await page.getByRole('button', { name: /Ecossistema/ }).click();
+  await page.getByRole('button', { name: 'ARA', exact: true }).click();
+  await expect(page.locator('.agent-card')).toHaveCount(6);
+  await expect(
+    page.locator('.agent-card').filter({ hasText: 'ARA225' }).locator('.agent-icon'),
+  ).toHaveCSS('color', 'rgb(255, 85, 34)');
+});
+test('palette import validates before changing state, export round trips and reset is scoped', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Aparência', exact: true }).click();
+  const payload = {
+    kind: 'ara-ultra-palette',
+    version: 1,
+    theme: 'black',
+    colors: { bg: '#123456', 'button-bg': '#aa7755' },
+    agentColors: { ara225: '#ff5522' },
+  };
+  const upload = async (value: unknown) =>
+    page
+      .getByLabel('Arquivo de paleta')
+      .setInputFiles({
+        name: 'colors.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(value)),
+      });
+  await upload(payload);
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(18, 52, 86)');
+  await upload({ ...payload, colors: { bg: 'url(https://example.com)' } });
+  await expect(page.locator('.toast')).toContainText('Paleta inválida');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(18, 52, 86)');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exportar paleta' }).click();
+  const stream = await (await pending).createReadStream();
+  const chunks = [];
+  for await (const chunk of stream!) chunks.push(chunk);
+  expect(JSON.parse(Buffer.concat(chunks).toString())).toEqual(payload);
+  await page.getByLabel('Restaurar cores do modo', { exact: true }).click();
+  await page.getByRole('button', { name: 'Restaurar cores', exact: true }).click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await page.getByRole('button', { name: 'Agentes', exact: true }).click();
+  await expect(page.getByLabel('HEX: ARA225', { exact: true })).toHaveValue('#ff5522');
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
