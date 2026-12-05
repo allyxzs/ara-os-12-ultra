@@ -56,3 +56,7 @@ O modo demonstração não acessa nenhum provedor, mesmo com atribuições salva
 O schema de workspace permanece na versão 1 para preservar os backups ULTRA existentes: o novo campo `appearance` tem padrões explícitos. Paletas isoladas são JSON com `kind: ara-ultra-palette`, `version: 1`, `theme`, `colors` e `agentColors`; aceitam apenas HEX de seis dígitos e chaves conhecidas. Não há CSS arbitrário ou URLs na importação.
 
 Os seis agentes ARA são entradas do catálogo canônico, com instruções próprias e os mesmos adaptadores dos demais agentes. ARA424 avalia evidências do contexto recebido; ele não recebe automaticamente resultados de especialistas que estão rodando em paralelo. Veritas continua responsável pela revisão após essas entregas. A consulta a fontes externas depende de um serviço remoto próprio.
+
+## Identidade transparente na 12.2.1
+
+Os assets de marca são PNG RGBA. O wordmark usa lettering preto com transparência; o CSS aplica `brightness(0)` e `invert` conforme a comparação de contraste entre preto/branco e a cor real `sidebar`. Não é acrescentado fundo à imagem. O favicon é um monograma A de 128 × 128 com contorno claro e alpha preservado; sua aparência independe das cores da aplicação porque a aba pertence à interface do navegador. URLs versionadas evitam reutilização dos assets opacos da edição anterior.

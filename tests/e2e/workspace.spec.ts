@@ -210,13 +210,11 @@ test('palette import validates before changing state, export round trips and res
     agentColors: { ara225: '#ff5522' },
   };
   const upload = async (value: unknown) =>
-    page
-      .getByLabel('Arquivo de paleta')
-      .setInputFiles({
-        name: 'colors.json',
-        mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify(value)),
-      });
+    page.getByLabel('Arquivo de paleta').setInputFiles({
+      name: 'colors.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(value)),
+    });
   await upload(payload);
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(18, 52, 86)');
   await upload({ ...payload, colors: { bg: 'url(https://example.com)' } });
@@ -235,4 +233,68 @@ test('palette import validates before changing state, export round trips and res
   await expect(page.getByLabel('HEX: ARA225', { exact: true })).toHaveValue('#ff5522');
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('transparent PNG identity stays background-free and legible across every palette', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const alpha = await page.evaluate(async () => {
+    const results = [];
+    for (const url of ['/brand/ara-ultra.png?v=12.2.1', '/favicon.png?v=12.2.1']) {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(img, 0, 0);
+      const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
+      let transparent = 0,
+        visible = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] === 0) transparent++;
+        if (pixels[i] > 200) visible++;
+      }
+      results.push({
+        transparent,
+        visible,
+        total: img.width * img.height,
+        corners: [
+          pixels[3],
+          pixels[(img.width - 1) * 4 + 3],
+          pixels[(img.height - 1) * img.width * 4 + 3],
+          pixels[pixels.length - 1],
+        ],
+      });
+    }
+    return results;
+  });
+  for (const asset of alpha) {
+    expect(asset.transparent / asset.total).toBeGreaterThan(0.5);
+    expect(asset.visible).toBeGreaterThan(100);
+    expect(asset.corners).toEqual([0, 0, 0, 0]);
+  }
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.png?v=12.2.1');
+  await page.getByRole('button', { name: 'Aparência', exact: true }).click();
+  for (const name of ['Ultra Violet', 'ALL BLACK', 'Paper', 'Ocean', 'Forest', 'Ember']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.locator('.brand')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(page.locator('.brand img')).toHaveCSS(
+      'filter',
+      `brightness(0) invert(${name === 'Paper' ? '0' : '1'})`,
+    );
+  }
+  for (const [color, invert] of [
+    ['#ffffff', '0'],
+    ['#000000', '1'],
+    ['#f9dd22', '0'],
+    ['#180033', '1'],
+  ]) {
+    await page.getByLabel('HEX: Menu lateral', { exact: true }).fill(color);
+    await page.getByLabel('HEX: Menu lateral', { exact: true }).press('Enter');
+    await expect(page.locator('.brand img')).toHaveCSS('filter', `brightness(0) invert(${invert})`);
+    await expect(page.locator('.brand')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  }
 });

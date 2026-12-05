@@ -461,7 +461,7 @@ export default function Workspace() {
           }}
           className="brand"
         >
-          <img src="/brand/ara-ultra.png" alt="Ara OS 12 ULTRA" />
+          <img src="/brand/ara-ultra.png?v=12.2.1" alt="Ara OS 12 ULTRA" />
         </a>
         <button className="new-chat" onClick={newSession} disabled={busy}>
           <Plus size={17} />
@@ -524,7 +524,7 @@ export default function Workspace() {
             <span className="avatar">A</span>
             <div>
               <strong>Meu workspace</strong>
-              <small>Ambiente pessoal · 12.2.0</small>
+              <small>Ambiente pessoal · 12.2.1</small>
             </div>
             <button
               className="icon-button"

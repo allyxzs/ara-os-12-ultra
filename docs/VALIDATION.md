@@ -1,4 +1,4 @@
-# Registro de validação — ULTRA 12.2.0
+# Registro de validação — ULTRA 12.2.1
 
 ## Executado nesta entrega
 
@@ -7,7 +7,7 @@
 | TypeScript estrito (`npm run typecheck`)   | Aprovado                                                        |
 | Testes de núcleo/adaptadores (`npm test`)  | 30 testes aprovados, incluindo subtestes                        |
 | Build de produção (`npm run build`)        | Aprovado; rotas de página e APIs geradas                        |
-| Playwright / Chromium (`npm run test:e2e`) | 9 cenários aprovados                                            |
+| Playwright / Chromium (`npm run test:e2e`) | 10 cenários aprovados                                           |
 | Auditoria de dependências de produção      | 0 vulnerabilidades reportadas por `npm audit --omit=dev`        |
 | Capturas da aplicação em build de produção | 13 telas reais, sem chamadas faturáveis                         |
 | Interface mobile                           | 390 × 844, navegação, tema e verificação de overflow horizontal |
@@ -18,7 +18,7 @@ Os testes de núcleo exercitam o paralelismo, a ordem de dependências, o contex
 
 Os cenários novos verificam ALL BLACK com fundos RGB (0, 0, 0), cores ao vivo, independência entre temas, recarga da personalização, cores por agente, os seis cartões ARA, importação inválida sem alterar estado, exportação da paleta e restauração sem apagar cores dos agentes. Os testes de núcleo cobrem migração de aparência, validação de HEX e a passagem das instruções dos seis novos agentes ao orquestrador.
 
-A logo PNG foi comparada pixel a pixel com a logo da distribuição ULTRA recuperada; o conteúdo visual foi preservado.
+Na 12.2.1, o teste de identidade decodifica os PNGs no navegador e verifica cantos com alpha zero, área transparente e conteúdo visível. Também verifica ausência de fundo no contêiner, contraste nas seis paletas e em quatro cores personalizadas do menu, além do favicon versionado. A remoção de fundo foi produzida a partir da referência visual; não é uma cópia pixel a pixel da imagem original.
 
 ## Integrações simuladas
 

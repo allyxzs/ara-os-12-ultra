@@ -166,6 +166,7 @@ export function nextTheme(mode: ThemeMode): ThemeMode {
 }
 export function applyAppearance(root: HTMLElement, mode: ThemeMode, a: Appearance) {
   root.dataset.theme = mode;
+  root.style.setProperty('--brand-invert', brandInvert(resolvePalette(mode, a).sidebar));
   for (const key of Array.from(root.style)) {
     if (key.startsWith('--agent-')) root.style.removeProperty(key);
   }
@@ -270,3 +271,8 @@ export const paletteFileSchema = z
     agentColors: agentColorsSchema.default({}),
   })
   .strict();
+
+/** Keep the transparent wordmark legible against the actual sidebar color. */
+export function brandInvert(background: string): '0' | '1' {
+  return contrastRatio('#ffffff', background) >= contrastRatio('#000000', background) ? '1' : '0';
+}

@@ -1,20 +1,30 @@
 <div align="center">
-  <img src="public/brand/ara-ultra.png" alt="Ara OS 12 ULTRA" width="600" />
+  <img src="public/favicon.png" alt="Símbolo Ara OS 12 ULTRA em PNG transparente" width="96" />
+
+  <h2>Ara OS 12 ULTRA</h2>
 
   <h1>Uma equipe de inteligências.<br/>Um universo de possibilidades.</h1>
 
   <p>Converse, conecte especialistas, construa ideias e dê forma à sua imaginação.<br/>Um workspace pessoal de IA, redesenhado para ir além.</p>
 
-  <p><strong>12.2.0 · ULTRA EDITION</strong> &nbsp; / &nbsp; 20 agentes &nbsp; / &nbsp; Next.js + React + TypeScript</p>
+  <p><strong>12.2.1 · ULTRA EDITION</strong> &nbsp; / &nbsp; 20 agentes &nbsp; / &nbsp; Next.js + React + TypeScript</p>
 
   <p><a href="#o-workspace">Conheça o workspace</a> · <a href="#começar">Começar</a> · <a href="#conectar-inteligência">Conectar inteligência</a> · <a href="ARCHITECTURE.md">Arquitetura</a></p>
 </div>
 
 ![Visão geral real do Ara OS 12 ULTRA](docs/media/overview.png)
 
+## Correção na 12.2.1
+
+**Identidade sem fundo, em qualquer paleta.** A logo e o favicon agora possuem transparência real no canal alpha. O contêiner preto da logo foi removido, e o wordmark alterna automaticamente entre preto e branco conforme a cor efetiva do menu lateral — inclusive nas cores personalizadas.
+
+O favicon usa o “A” com contorno claro, sem placa ou quadrado de fundo. Os endereços dos assets incluem a versão para renovar o cache dos navegadores. Todas as funções e preferências da 12.2.0 continuam disponíveis.
+
+![Tema claro com a logo sem fundo](docs/media/light.png)
+
 ## Novo na 12.2.0
 
-**Preto puro. Cores suas. Uma equipe maior.** A edição 12.2.0 traz o modo ALL BLACK, um editor de aparência completo e seis novos especialistas ARA. A logo e o favicon são arquivos PNG reais; a logo fornecida foi preservada, incluindo o fundo preto.
+**Preto puro. Cores suas. Uma equipe maior.** A edição 12.2.0 traz o modo ALL BLACK, um editor de aparência completo e seis novos especialistas ARA. Na 12.2.1, a identidade fornecida foi adaptada para PNG com fundo transparente.
 
 ![ALL BLACK: superfícies em preto puro](docs/media/all-black.png)
 
@@ -26,7 +36,7 @@ Escolha **Ultra Violet, ALL BLACK, Paper, Ocean, Forest ou Ember**, use o seleto
 
 ![Editor de cores com a paleta Ocean](docs/media/custom-colors.png)
 
-As paletas personalizam a interface; a logo, as imagens da galeria e as miniaturas de estilos preservam suas cores originais. Trocar de modo mantém os ajustes; aplicar uma paleta pronta substitui as cores do modo correspondente. Backups ULTRA anteriores continuam compatíveis e recebem a aparência padrão.
+As paletas personalizam a interface; as imagens da galeria e as miniaturas de estilos preservam suas cores originais. A logo adapta seu contraste à cor do menu. Trocar de modo mantém os ajustes; aplicar uma paleta pronta substitui as cores do modo correspondente. Backups ULTRA anteriores continuam compatíveis e recebem a aparência padrão.
 
 ## O workspace
 

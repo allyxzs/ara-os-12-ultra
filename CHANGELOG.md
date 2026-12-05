@@ -1,5 +1,14 @@
 # Changelog
 
+## 12.2.1 — Identidade transparente
+
+- Logo em PNG com canal alpha, baseada no arquivo fornecido.
+- Remoção do fundo preto do contêiner da marca.
+- Contraste automático da logo pela cor efetiva do menu: preto em superfícies claras e branco em superfícies escuras.
+- Favicon PNG transparente com o monograma A e contorno claro, sem placa de fundo.
+- Assets versionados na UI para renovar cache e capturas/GIF atualizados.
+- Teste de navegador verifica alpha dos dois arquivos, seis paletas e cores personalizadas do menu.
+
 ## 12.2.0 — ALL BLACK & personalização
 
 - Numeração desta edição definida como 12.2.0; o registro da entrega ULTRA anterior é mantido abaixo.
